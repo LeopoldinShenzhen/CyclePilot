@@ -1,0 +1,8 @@
+[
+  {
+    "number": 17,
+    "title": "报表末尾多出空行",
+    "body": "导出三条记录后出现第四条空白记录。",
+    "url": "https://github.com/example/reports/issues/17"
+  }
+]

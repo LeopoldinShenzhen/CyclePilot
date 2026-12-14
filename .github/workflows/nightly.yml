@@ -1,0 +1,18 @@
+name: CyclePilot reliability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 2 * * 6'
+permissions:
+  contents: read
+jobs:
+  resilience:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run test:deep
+      - run: npm run benchmark

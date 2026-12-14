@@ -1,0 +1,62 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    },
+    "feedback": {
+      "name": "业务反馈"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "edit"
+    }
+  },
+  "rules": [
+    {
+      "name": "feedback",
+      "when": {
+        "source": "local",
+        "types": [
+          "feedback.*"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "按反馈编号核实当前进展，准备修复、验证结果以及回复草稿。",
+      "resume": true,
+      "tags": [
+        "feedback"
+      ],
+      "parallel": 3
+    },
+    {
+      "name": "feedback-system",
+      "when": {
+        "source": "feedback",
+        "types": [
+          "feedback.new",
+          "feedback.followup"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "按反馈编号核实当前进展，准备修复、验证结果以及回复草稿。",
+      "resume": true,
+      "tags": [
+        "feedback"
+      ],
+      "parallel": 3
+    }
+  ]
+}

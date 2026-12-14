@@ -1,0 +1,7 @@
+{
+  "id": "feedback-021",
+  "type": "feedback.created",
+  "subject": "ticket-021",
+  "summary": "提交表单时出现重复记录",
+  "detail": "一次点击后出现两条相同条目。请检查幂等校验。"
+}

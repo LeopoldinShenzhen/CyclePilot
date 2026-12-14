@@ -1,0 +1,63 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "edit"
+    },
+    "scanner": {
+      "worker": "local",
+      "use": "command",
+      "command": [
+        "node",
+        "watch.ts"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "name": "github-issues-scan",
+      "when": {
+        "cron": "*/5 * * * *"
+      },
+      "to": "scanner",
+      "cwd": "~/cyclepilot-work",
+      "prompt": "仅按已配置的数据来源探测，并返回状态变化事件。",
+      "emits": {
+        "source": "local",
+        "types": [
+          "issue.opened"
+        ]
+      },
+      "tell": "never"
+    },
+    {
+      "name": "github-issues",
+      "when": {
+        "source": "local",
+        "types": [
+          "issue.opened"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "根据已授权的仓库和 Issue，定位问题、准备本地修复与自测记录。",
+      "resume": true,
+      "tags": [
+        "github-issues"
+      ]
+    }
+  ]
+}

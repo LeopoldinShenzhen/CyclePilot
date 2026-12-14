@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 444" role="img" aria-labelledby="heading">
+<title id="heading">CyclePilot 事件、执行、回答与持久化流程</title>
+<style>text{font-family:system-ui,"Microsoft YaHei",sans-serif;text-anchor:middle}.name{font-size:21px;font-weight:650}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#317874" d="M0 0 8 4 0 8z"/></marker></defs>
+<rect width="1060" height="444" fill="#f0f6f6" rx="20"/>
+<g stroke="#317874" stroke-width="2.4" fill="none" marker-end="url(#arrow)">
+<path d="M272 121 H405"/><path d="M654 93 H786"/><path d="M786 145 H654"/>
+<path d="M530 171 V278"/><path d="M405 145 H344 V308 H272"/><path d="M272 355 H371 V167 H405"/>
+<path d="M907 171 V278"/>
+</g>
+<g transform="translate(32 71)"><rect width="240" height="100" rx="13" stroke="#cadbde" stroke-width="1.5" fill="#ffffff"/><text fill="#122e3c" x="120" y="41" class="name">事件来源</text><text fill="#122e3c" x="120" y="69" opacity=".8" font-size="16">Cron · HTTP · Webhook</text></g>
+<g transform="translate(406 71)"><rect width="248" height="100" rx="13" stroke="#124c4d" stroke-width="1.5" fill="#124c4d"/><text fill="#ffffff" x="124" y="41" class="name">CyclePilot Hub</text><text fill="#ffffff" x="124" y="69" opacity=".8" font-size="16">规则匹配与调度</text></g>
+<g transform="translate(788 71)"><rect width="240" height="100" rx="13" stroke="#cadbde" stroke-width="1.5" fill="#ffffff"/><text fill="#122e3c" x="120" y="41" class="name">Worker</text><text fill="#122e3c" x="120" y="69" opacity=".8" font-size="16">领取、心跳与恢复</text></g>
+<g transform="translate(32 279)"><rect width="240" height="100" rx="13" stroke="#cadbde" stroke-width="1.5" fill="#ffffff"/><text fill="#122e3c" x="120" y="41" class="name">用户与通知通道</text><text fill="#122e3c" x="120" y="69" opacity=".8" font-size="16">卡片 · CLI · MCP</text></g>
+<g transform="translate(406 279)"><rect width="248" height="100" rx="13" stroke="#d5ebe6" stroke-width="1.5" fill="#d5ebe6"/><text fill="#122e3c" x="124" y="41" class="name">SQLite</text><text fill="#122e3c" x="124" y="69" opacity=".8" font-size="16">事件日志与状态索引</text></g>
+<g transform="translate(788 279)"><rect width="240" height="100" rx="13" stroke="#cadbde" stroke-width="1.5" fill="#ffffff"/><text fill="#122e3c" x="120" y="41" class="name">命令行 Agent</text><text fill="#122e3c" x="120" y="69" opacity=".8" font-size="16">Codex · Claude · ACP</text></g>
+<text x="338" y="105" font-size="15" fill="#426271">事件</text><text x="719" y="80" font-size="15" fill="#426271">任务</text><text x="719" y="134" font-size="15" fill="#426271">回执</text><text x="305" y="295" font-size="15" fill="#426271">卡片</text><text x="319" y="378" font-size="15" fill="#426271">回答</text><text x="600" y="227" font-size="15" fill="#426271">事务提交</text><text x="965" y="227" font-size="15" fill="#426271">执行</text>
+</svg>

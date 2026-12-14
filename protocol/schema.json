@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cyclepilot:protocol:v1",
+  "title": "CyclePilot HTTP v1",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/job"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/card"
+    },
+    {
+      "$ref": "#/$defs/fact"
+    }
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9._-]{0,63}$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9#._:/@-]*$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^https?://[!-~]+$"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "ask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "recommend": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "about": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "title",
+        "text",
+        "options"
+      ]
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fyi": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "text"
+      ]
+    },
+    "later": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "about": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "key",
+            "at",
+            "about"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "cancel": {
+              "const": true
+            }
+          },
+          "required": [
+            "key",
+            "cancel"
+          ]
+        }
+      ]
+    },
+    "resolve": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "card",
+        "reason"
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cached": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cost": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": []
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ask": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ask"
+          },
+          "maxItems": 5
+        },
+        "notice": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notice"
+          },
+          "maxItems": 10
+        },
+        "later": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/later"
+          },
+          "maxItems": 10
+        },
+        "resolve": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolve"
+          },
+          "maxItems": 50
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 100
+        }
+      },
+      "required": []
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8000
+        },
+        "kind": {
+          "enum": [
+            "ask",
+            "notice"
+          ]
+        },
+        "state": {
+          "enum": [
+            "open",
+            "answered",
+            "closed"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "answer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "title",
+        "state"
+      ]
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "rule": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "cwd": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "name",
+            "cwd"
+          ]
+        },
+        "agent": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "access": {
+              "enum": [
+                "read",
+                "edit",
+                "full"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "use"
+          ]
+        },
+        "session": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "askFirst": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "answers": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "timers": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "waiting": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "open": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "decided": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "events",
+            "answers",
+            "timers",
+            "waiting",
+            "open",
+            "decided"
+          ]
+        }
+      },
+      "required": [
+        "run",
+        "attempt",
+        "token",
+        "rule",
+        "agent",
+        "context"
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "seq",
+        "at",
+        "kind"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ask": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ask"
+          },
+          "maxItems": 5
+        },
+        "notice": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notice"
+          },
+          "maxItems": 10
+        },
+        "later": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/later"
+          },
+          "maxItems": 10
+        },
+        "resolve": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolve"
+          },
+          "maxItems": 50
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 100
+        },
+        "outcome": {
+          "enum": [
+            "done",
+            "nothing",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "error": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "link": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        },
+        "limitedUntil": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "outcome"
+      ]
+    }
+  }
+}

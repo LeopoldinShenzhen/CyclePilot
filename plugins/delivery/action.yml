@@ -1,0 +1,31 @@
+name: CyclePilot release scope
+description: Check the live revision, the requested revision and the current main branch before deploying.
+inputs:
+  target:
+    description: Full target revision, defaults to the workflow commit
+    required: false
+  test-local-health:
+    description: Permit the loopback HTTP test endpoint
+    default: 'false'
+outputs:
+  release:
+    description: Deployment needed
+    value: ${{ steps.scope.outputs.release }}
+  superseded:
+    description: A newer deployment replaces this one
+    value: ${{ steps.scope.outputs.superseded }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - id: scope
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_TEST_LOCAL_HEALTH: ${{ inputs.test-local-health }}
+      run: |
+        entry="$GITHUB_ACTION_PATH/action.ts"
+        if [ ! -f "$entry" ]; then entry="$GITHUB_ACTION_PATH/action.js"; fi
+        node "$entry"

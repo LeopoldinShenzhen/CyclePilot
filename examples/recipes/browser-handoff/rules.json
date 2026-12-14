@@ -1,0 +1,77 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "read"
+    },
+    "claude": {
+      "worker": "local",
+      "use": "claude",
+      "access": "read"
+    }
+  },
+  "rules": [
+    {
+      "name": "browser-plan",
+      "when": {
+        "source": "local",
+        "types": [
+          "browser.plan"
+        ]
+      },
+      "to": "claude",
+      "cwd": "~/cyclepilot-work",
+      "prompt": "核实目标与用户意图后运行 node \"{recipe}/handoff.ts\"，按 Skill 返回事件。",
+      "skill": "SKILL.md",
+      "emits": {
+        "source": "local",
+        "types": [
+          "browser.request"
+        ]
+      }
+    },
+    {
+      "name": "browser-handoff",
+      "when": {
+        "source": "local",
+        "types": [
+          "browser.request"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "由 Claude 提交网页核对请求，交给已配置浏览器连接的 Codex 处理。",
+      "resume": true,
+      "tags": [
+        "browser-handoff"
+      ]
+    },
+    {
+      "name": "browser-verify",
+      "when": {
+        "source": "local",
+        "types": [
+          "browser.verify"
+        ]
+      },
+      "to": "claude",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "执行 node \"{recipe}/handoff.ts\" browser.json。若已有会话则加 --resume 和上一次返回的会话编号。只报告经证据核对的结果，连接中断时以 ask 请求本人恢复。",
+      "resume": true
+    }
+  ]
+}

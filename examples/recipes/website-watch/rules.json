@@ -1,0 +1,65 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "read"
+    },
+    "scanner": {
+      "worker": "local",
+      "use": "command",
+      "command": [
+        "node",
+        "check.ts",
+        "{context}"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "name": "website-watch-scan",
+      "when": {
+        "cron": "*/5 * * * *"
+      },
+      "to": "scanner",
+      "cwd": "~/cyclepilot-work",
+      "prompt": "仅按已配置的数据来源探测，并返回状态变化事件。",
+      "emits": {
+        "source": "local",
+        "types": [
+          "site.*"
+        ]
+      },
+      "tell": "needed",
+      "group": "site-probe"
+    },
+    {
+      "name": "website-watch",
+      "when": {
+        "source": "local",
+        "types": [
+          "site.*"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "仅在站点状态变化时处理故障与恢复。",
+      "resume": true,
+      "tags": [
+        "website-watch"
+      ]
+    }
+  ]
+}

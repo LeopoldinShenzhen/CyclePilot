@@ -1,0 +1,60 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    },
+    "shop": {
+      "name": "业务告警"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "read"
+    }
+  },
+  "rules": [
+    {
+      "name": "ops-alerts",
+      "when": {
+        "source": "local",
+        "types": [
+          "ops.alert",
+          "alert.error"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "从告警和本地证据定位异常，只有在批准后才处理重启。",
+      "resume": true,
+      "tags": [
+        "ops-alerts"
+      ]
+    },
+    {
+      "name": "ops-shop",
+      "when": {
+        "source": "shop",
+        "types": [
+          "alert.error"
+        ]
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "从告警和本地证据定位异常，只有在批准后才处理重启。",
+      "resume": true,
+      "tags": [
+        "ops-alerts"
+      ]
+    }
+  ]
+}

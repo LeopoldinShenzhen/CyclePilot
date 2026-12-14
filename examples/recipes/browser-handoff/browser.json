@@ -1,0 +1,16 @@
+{
+  "url": "https://example.org/",
+  "allowedHosts": [
+    "example.org"
+  ],
+  "command": [
+    "browser-entry"
+  ],
+  "checks": [
+    "确认页面标题、正文标题和页面链接"
+  ],
+  "allowedActions": [
+    "阅读指定网页",
+    "只关闭本次新建的标签页"
+  ]
+}

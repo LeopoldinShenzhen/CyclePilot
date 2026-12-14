@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "label": "本地演示",
+      "sample": [
+        {
+          "id": "42",
+          "from": "customer@example.org",
+          "subject": "进度确认",
+          "unread": true,
+          "receivedAt": "2026-01-01T23:00:00Z",
+          "text": "请确认下周的交付日期。"
+        },
+        {
+          "id": "43",
+          "from": "reply@example.org",
+          "subject": "已回复",
+          "unread": false,
+          "receivedAt": "2026-01-01T22:00:00Z",
+          "text": "谢谢。"
+        }
+      ]
+    }
+  ]
+}

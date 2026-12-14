@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "label": "演示周报",
+      "sample": [
+        {
+          "project": "客户支持",
+          "done": 12,
+          "pending": 3,
+          "blocker": "等待产品确认导出字段"
+        }
+      ]
+    },
+    {
+      "label": "演示业务表",
+      "sample": [
+        {
+          "week": "本周",
+          "visits": 1450
+        },
+        {
+          "week": "上周",
+          "visits": 1330
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "cyclepilot",
+  "version": "1.1.0",
+  "repository": "github:LeopoldinShenzhen/CyclePilot",
+  "private": true,
+  "description": "Local event scheduler and approval hub for command-line agents",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "cyclepilot": "bin/cyclepilot.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/assets.ts",
+    "start": "node bin/cyclepilot.ts up",
+    "test": "node --test \"tests/*.test.ts\"",
+    "test:windows": "npm test",
+    "test:sim": "node sim/random.ts 24301 20000",
+    "test:deep": "node sim/crash.ts 20 && node sim/random.ts 54321 200000",
+    "benchmark": "node scripts/benchmark.ts",
+    "format": "prettier --write \"{bin,cli,host,kernel,plugins,protocol,worker,examples,sim,scripts,tests}/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2"
+  },
+  "prettier": {
+    "printWidth": 110,
+    "semi": false
+  }
+}

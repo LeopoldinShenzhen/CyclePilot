@@ -1,0 +1,36 @@
+{
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "local": {
+      "name": "本机"
+    }
+  },
+  "channels": {
+    "desktop": {
+      "name": "桌面通知"
+    }
+  },
+  "agents": {
+    "codex": {
+      "worker": "local",
+      "use": "codex",
+      "access": "edit"
+    }
+  },
+  "rules": [
+    {
+      "name": "morning-brief",
+      "when": {
+        "cron": "0 8 * * *"
+      },
+      "to": "codex",
+      "cwd": "~/cyclepilot-work",
+      "skill": "SKILL.md",
+      "prompt": "读取指定工作区最近一天的笔记和 Git 变更，生成一份有证据的晨间摘要。",
+      "resume": false,
+      "tags": [
+        "morning-brief"
+      ]
+    }
+  ]
+}
