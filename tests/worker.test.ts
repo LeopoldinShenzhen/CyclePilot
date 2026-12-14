@@ -25,8 +25,9 @@ async function fixture() {
   const requests: string[] = []
   let loseWork = false,
     loseResult = false
-  let claim = "",
-    pending: any
+  // A cancelled HTTP request may still reach the hub after the next Worker starts.
+  // Replaying its claim must recover the assignment, even when the socket was lost.
+  const claims = new Map<string, any>()
   const stopping = new Set<number>()
   const server = createServer(async (req, res) => {
     const u = new URL(req.url!, "http://localhost")
@@ -35,13 +36,15 @@ async function fixture() {
       if (req.headers.authorization !== "Bearer key") return res.writeHead(403).end()
       const id = u.searchParams.get("claim")!
       requests.push(id)
-      if (loseWork && queue.length) {
+      if (!claims.has(id) && u.searchParams.get("capacity") === "1" && queue.length) {
+        claims.set(id, queue.shift())
+      }
+      const assigned = claims.get(id)
+      const job = assigned && !seen.has(assigned.run) ? assigned : null
+      if (loseWork && job) {
         loseWork = false
-        claim = id
-        pending = queue.shift()
         return res.destroy()
       }
-      const job = claim === id ? pending : u.searchParams.get("capacity") === "1" ? queue.shift() : null
       return send({ job: job ?? null, cancel: [...stopping] })
     }
     const run = Number(u.pathname.split("/")[3])
@@ -277,7 +280,23 @@ test("Codex command stub keeps session usage, never repeats interrupted work and
       f.launch()
     }
     f.add(n, agent, {}, n === 7 ? undefined : "thread-7")
-    await until(() => f.seen.has(n))
+    try {
+      await until(() => f.seen.has(n) && existsSync(join(f.path(n), "finished.json")))
+    } catch (error) {
+      const stages = [
+        "request.json",
+        "lock",
+        "started.json",
+        "process.json",
+        "stdout-1.log",
+        "result.json",
+        "finished.json",
+      ]
+      const saved = stages.filter((name) => existsSync(join(f.path(n), name)))
+      throw Error("Run " + n + " recorded " + saved.join(", ") + " after " + f.requests.length + " polls", {
+        cause: error,
+      })
+    }
     const status = f.seen.get(n)
     assert.equal(status.outcome, n === 9 ? "failed" : "done", JSON.stringify(status))
     assert.equal(status.session, n === 10 ? "fresh-session" : "thread-7")
