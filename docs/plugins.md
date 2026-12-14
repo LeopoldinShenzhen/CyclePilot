@@ -107,7 +107,7 @@ node --test tests/examples-plugins.test.ts
 ````text
 已完成检查，等待确认。
 ```cyclepilot
-{"ask":[{"title":"是否继续？","options":["继续","暂停"],"key":"continue"}]}
+{"ask":[{"title":"是否继续？","text":"数据已核对，请确认后续处理方式。","options":["继续","暂停"],"key":"continue"}]}
 ```
 ````
 

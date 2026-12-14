@@ -4,11 +4,25 @@ import { fixture, spec } from "./fixture.ts"
 import { explain } from "../kernel/timeline.ts"
 import { snapshot, outcome, page } from "../kernel/query.ts"
 import { eventInput, resultInput } from "../protocol/validate.ts"
+import { schema } from "../protocol/schema.ts"
+import { readFileSync } from "node:fs"
 import { Ledger } from "../kernel/store.ts"
 import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 const ask = [{ title: "发货方式", text: "确认交付方式", options: ["送货", "自取"] }]
+test("the plugin guide and external task API include usable questions", () => {
+  for (const page of ["plugins", "protocol"]) {
+    const doc = readFileSync(new URL("../docs/" + page + ".md", import.meta.url), "utf8")
+    const sample = doc.match(/\{"(?:task":"周报",")?ask":(?:\[)?(\{"title":[^}]*\})/)
+    assert.ok(sample, page)
+    const item = JSON.parse(sample[1])
+    resultInput({ outcome: "done", ask: [item] })
+    for (const name of schema.$defs.ask.required) assert.ok(name in item)
+  }
+  assert.equal(schema.$defs.card.properties.options.minItems, 0)
+  assert.equal(schema.$defs.ask.properties.options.minItems, 2)
+})
 test("trace follows attempts, final session, rejection and answer across schema migration", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "cyclepilot-trace-"))
   const file = join(dir, "data.db")

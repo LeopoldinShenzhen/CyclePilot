@@ -73,12 +73,14 @@
         "title": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 200
+          "maxLength": 200,
+          "pattern": "\\S"
         },
         "text": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 4000,
+          "pattern": "\\S"
         },
         "options": {
           "type": "array",
@@ -92,11 +94,12 @@
         },
         "recommend": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 4
         },
         "key": {
           "type": "string",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 100
         },
         "about": {
@@ -109,6 +112,56 @@
         "title",
         "text",
         "options"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "options": {
+                "maxItems": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recommend": {
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "options": {
+                "maxItems": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recommend": {
+                "maximum": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "options": {
+                "maxItems": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "recommend": {
+                "maximum": 3
+              }
+            }
+          }
+        }
       ]
     },
     "notice": {
@@ -118,16 +171,18 @@
         "title": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 200
+          "maxLength": 200,
+          "pattern": "\\S"
         },
         "text": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 4000,
+          "pattern": "\\S"
         },
         "key": {
           "type": "string",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 100
         },
         "fyi": {
@@ -177,6 +232,10 @@
             },
             "cancel": {
               "const": true
+            },
+            "about": {
+              "type": "string",
+              "maxLength": 4000
             }
           },
           "required": [
@@ -324,7 +383,7 @@
             "minLength": 1,
             "maxLength": 200
           },
-          "minItems": 2,
+          "minItems": 0,
           "maxItems": 5
         },
         "answer": {

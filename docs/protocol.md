@@ -28,7 +28,7 @@
 
 `id` 和 `type` 必填。另可提供 `link`。类型以小写字母开头，后续只允许小写字母、数字及 `_.-`，对象可使用标识符字符。`summary` 和 `detail` 分别最多 200 和 4000 个字符。事件中的目录、命令、权限字段会被拒绝。Hub 返回 `event` 数字编号、`duplicate`、`routed` 和适用的 `paused`。按来源与事件 ID 去重。重试要沿用原 ID，不同事件必须换 ID。多来源合并时不向单一来源返回混合业务摘要。
 
-`tell` 可以提交 `{"key":"weekly-5","text":"已生成周报"}`。外部任务先在 `elsewhere` 登记 `name`、`to`、`source`、`cwd` 和 `prompt` 或 `skill`，再提交 `{"task":"周报","ask":{"title":"是否继续","options":["继续","暂停"]}}`。回答会给目标 Agent 创建一轮。
+`tell` 可以提交 `{"key":"weekly-5","text":"已生成周报"}`。外部任务先在 `elsewhere` 登记 `name`、`to`、`source`、`cwd` 和 `prompt` 或 `skill`，再提交 `{"task":"周报","ask":{"title":"是否继续","text":"周报已准备好，是否继续整理？","options":["继续","暂停"]}}`。回答会给目标 Agent 创建一轮。
 
 ## Worker
 
